@@ -8,6 +8,7 @@
   <img alt="Chrome MV3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-6e40c9">
   <img alt="no token" src="https://img.shields.io/badge/token-not%20needed-1f883d">
   <img alt="privacy" src="https://img.shields.io/badge/tracking-none-1f883d">
+  <a href="https://chromewebstore.google.com/detail/fdjkmigdgdabljjgmiecofcidefoohgb"><img alt="Chrome Web Store" src="https://img.shields.io/badge/Chrome%20Web%20Store-ProcLens-2f81f7?logo=googlechrome&logoColor=white"></a>
 </p>
 
 <p align="center">with ♥ by Amman Soomro</p>
@@ -38,7 +39,7 @@ Nothing expires every 7 days, and nothing is stored or sent anywhere except gith
 
 ## Install
 
-**Chrome Web Store:** coming soon.
+**Chrome Web Store:** [ProcLens on the Chrome Web Store](https://chromewebstore.google.com/detail/fdjkmigdgdabljjgmiecofcidefoohgb) (in review; the link goes live once Google approves it).
 
 **From source** (one time, about 1 minute):
 
