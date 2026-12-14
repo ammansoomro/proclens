@@ -1,0 +1,34 @@
+.fcx-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(31, 35, 40, 0.15);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2f81f7, #6e40c9);
+  color: #fff;
+  font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+.fcx-fab:hover { filter: brightness(1.1); }
+.fcx-fab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.fcx-fab-icon { display: block; flex: none; }
+
+.fcx-file-btn {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1px solid rgba(31, 111, 235, 0.5);
+  border-radius: 6px;
+  background: transparent;
+  color: #1f6feb;
+  font: 500 12px/18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.fcx-file-btn:hover { background: rgba(31, 111, 235, 0.1); }

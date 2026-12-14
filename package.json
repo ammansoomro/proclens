@@ -1,0 +1,12 @@
+{
+  "name": "pr-full-context",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ProcLens for GitHub: full-context, SQL-aware pull request review. No token needed.",
+  "scripts": {
+    "test": "node --test test/",
+    "package": "python scripts/package.py"
+  },
+  "author": "Amman Soomro"
+}

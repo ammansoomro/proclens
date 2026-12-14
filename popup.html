@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ProcLens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <img src="icons/logo.svg" alt="" width="44" height="44">
+    <div>
+      <h1 id="name">ProcLens</h1>
+      <p id="tagline" class="tagline"></p>
+    </div>
+    <span id="version" class="version"></span>
+  </header>
+
+  <section id="onPr" class="body" hidden>
+    <p class="label">This pull request</p>
+    <p id="prName" class="pr"></p>
+    <button id="openBtn" class="primary" type="button">Open full context</button>
+    <p class="hint">Every changed file in full, grouped by procedure, function, view and table.</p>
+  </section>
+
+  <section id="offPr" class="body" hidden>
+    <p class="label">Open a pull request</p>
+    <form id="urlForm">
+      <input id="url" type="url" placeholder="https://github.com/owner/repo/pull/123" required autofocus>
+      <button class="primary" type="submit">Open</button>
+    </form>
+    <p id="urlErr" class="err" hidden>That is not a GitHub pull request link.</p>
+    <p class="hint">Tip: on any GitHub PR page, click this icon or the blue <b>Full context</b> button.</p>
+  </section>
+
+  <footer class="foot">
+    <div id="credit"></div>
+    <span class="muted">No token · nothing leaves GitHub</span>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

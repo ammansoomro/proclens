@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ProcLens</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <!-- ===== PR summary ===== -->
+  <header class="top">
+    <div class="top-row">
+      <button id="brandBtn" class="brand" type="button" title="About ProcLens (i)" aria-label="About ProcLens"><img src="icons/logo.svg" alt="" width="30" height="30"></button>
+      <div class="pr-head">
+        <a id="prLink" class="pr-title" target="_blank" rel="noopener">Loading pull request…</a>
+        <div id="prMeta" class="pr-meta"></div>
+      </div>
+      <button id="jumpBtn" class="jump" type="button" title="Jump to any file or object (Ctrl+K or /)">
+        <span>Jump to object or file…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button id="refresh" class="icon-btn" type="button" title="Reload (r)">&#x21bb;</button>
+      <button id="helpBtn" class="icon-btn" type="button" title="Keyboard shortcuts (?)">?</button>
+    </div>
+    <div id="summary" class="summary" aria-live="polite"></div>
+  </header>
+
+  <section id="start" class="start" hidden>
+    <div class="start-brand">
+      <img src="icons/logo.svg" alt="" width="64" height="64">
+      <div>
+        <h1>ProcLens <span class="ver-pill" data-version></span></h1>
+        <p class="start-tag">Full-context code review for SQL pull requests</p>
+      </div>
+    </div>
+    <p>Paste a GitHub pull request link. You must be signed in to GitHub in this Chrome profile. No token is needed.</p>
+    <form id="startForm">
+      <input id="startUrl" type="url" placeholder="https://github.com/owner/repo/pull/123" required>
+      <button type="submit" class="primary">Open</button>
+    </form>
+    <p class="hint">On any GitHub PR page you can also use the blue <b>Full context</b> button or the ProcLens toolbar icon.</p>
+    <div class="start-foot" data-credit></div>
+  </section>
+
+  <main id="app" class="app" hidden>
+    <!-- ===== review checklist ===== -->
+    <aside class="nav" aria-label="Review checklist">
+      <div class="nav-tools">
+        <input id="fileFilter" type="search" placeholder="Filter files and objects…" aria-label="Filter">
+        <div class="nav-toggles">
+          <label class="chk"><input id="sqlOnly" type="checkbox"> SQL files only</label>
+          <label class="chk"><input id="hideReviewed" type="checkbox"> Hide reviewed</label>
+        </div>
+      </div>
+      <div id="tree" class="tree" role="tree"></div>
+    </aside>
+
+    <!-- ===== file view ===== -->
+    <section class="main">
+      <div class="toolbar">
+        <div class="crumbs">
+          <span id="fileStatus" class="pill"></span>
+          <span id="crumbFile" class="crumb-file"></span>
+          <span class="crumb-sep">›</span>
+          <span id="crumbObj" class="crumb-obj"></span>
+        </div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="What to show">
+            <button data-mode="objects" type="button" title="Changed objects in full, others collapsed (1)">Changed objects</button>
+            <button data-mode="whole" type="button" title="Entire file (2)">Whole file</button>
+            <button data-mode="diff" type="button" title="Only changed lines with 3 lines context (3)">Diff only</button>
+          </div>
+          <div class="seg" role="group" aria-label="Layout">
+            <button data-layout="unified" type="button" title="Unified (s)">Unified</button>
+            <button data-layout="split" type="button" title="Old | new side by side (s)">Split</button>
+          </div>
+          <label class="chk"><input id="wrap" type="checkbox"> Wrap</label>
+          <a id="fileGh" class="gh-link" target="_blank" rel="noopener" title="Open this file on GitHub">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="navbar">
+        <div class="navgroup">
+          <button id="prevObj" type="button" title="Previous changed object (Shift+K)">&#x2191; Object</button>
+          <span id="objPos" class="pos"></span>
+          <button id="nextObj" type="button" title="Next changed object (Shift+J)">Object &#x2193;</button>
+        </div>
+        <div class="navgroup">
+          <button id="prevChange" type="button" title="Previous change (k)">&#x2191; Change</button>
+          <span id="changePos" class="pos"></span>
+          <button id="nextChange" type="button" title="Next change (j)">Change &#x2193;</button>
+        </div>
+        <div class="navgroup">
+          <button id="markReviewed" type="button" class="primary" title="Mark the current object reviewed and go to the next unreviewed one (x)">&#x2713; Reviewed, next (x)</button>
+        </div>
+        <div id="occBar" class="occbar" hidden role="status" aria-live="polite"></div>
+        <div class="navgroup right">
+          <button id="prevFile" type="button" title="Previous file ([)">&#x2190; File</button>
+          <button id="nextFile" type="button" title="Next file (])">File &#x2192;</button>
+        </div>
+      </div>
+      <div id="notes" class="notes"></div>
+      <div class="codewrap">
+        <div id="code" class="code" tabindex="0" aria-label="File contents"></div>
+        <div id="minimap" class="minimap" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="error" class="error" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <dialog id="palette" class="palette">
+    <input id="paletteInput" type="text" placeholder="Type a procedure, function, table or file name…" autocomplete="off" spellcheck="false">
+    <ul id="paletteList" class="palette-list" role="listbox"></ul>
+    <div class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</div>
+  </dialog>
+
+  <dialog id="help" class="help">
+    <h2>Keyboard shortcuts</h2>
+    <div class="help-grid">
+      <div><h3>Move</h3>
+        <p><kbd>j</kbd> / <kbd>k</kbd> next / previous change</p>
+        <p><kbd>Shift</kbd>+<kbd>J</kbd> / <kbd>K</kbd> next / previous changed object</p>
+        <p><kbd>]</kbd> / <kbd>[</kbd> next / previous file</p>
+        <p><kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd> jump to any object</p>
+      </div>
+      <div><h3>Find in file</h3>
+        <p>Select or double-click any text: every occurrence <b>in this file</b> is highlighted</p>
+        <p><kbd>F3</kbd> / <kbd>Shift</kbd>+<kbd>F3</kbd> next / previous occurrence (opens folded code)</p>
+        <p><kbd>Esc</kbd> clear highlight · yellow ticks on the right edge show where matches are</p>
+      </div>
+      <div><h3>Review</h3>
+        <p><kbd>x</kbd> mark current object reviewed and go to the next one</p>
+        <p><kbd>u</kbd> un-mark current object</p>
+        <p><kbd>c</kbd> copy current object (new version)</p>
+      </div>
+      <div><h3>View</h3>
+        <p><kbd>1</kbd> changed objects · <kbd>2</kbd> whole file · <kbd>3</kbd> diff only</p>
+        <p><kbd>s</kbd> unified / split · <kbd>w</kbd> wrap</p>
+        <p><kbd>e</kbd> expand everything in this file · <kbd>r</kbd> refresh</p>
+        <p><kbd>i</kbd> about ProcLens</p>
+      </div>
+    </div>
+    <p class="hint">Reviewed marks are saved in this browser per PR. If an object changes in a later push, its mark resets automatically.</p>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+
+  <dialog id="about" class="about" aria-labelledby="aboutName">
+    <div class="about-hero">
+      <img src="icons/logo.svg" alt="ProcLens logo" width="72" height="72">
+      <h2 id="aboutName">ProcLens</h2>
+      <p class="about-tag">Full-context code review for SQL pull requests</p>
+      <span class="ver-pill" data-version></span>
+    </div>
+    <ol class="about-steps">
+      <li>Open a pull request on GitHub.</li>
+      <li>Click <b>Full context</b> (bottom right) or the ProcLens toolbar icon.</li>
+      <li>Review each changed procedure in full. Press <kbd>x</kbd> to mark it reviewed and go to the next one.</li>
+    </ol>
+    <p class="about-note">Uses your existing GitHub login. No token, no account, and nothing is sent anywhere except GitHub.</p>
+    <div class="about-foot">
+      <div data-credit></div>
+      <span class="about-copy" id="aboutCopy"></span>
+    </div>
+    <form method="dialog" class="about-actions">
+      <button type="button" id="aboutKeys">Keyboard shortcuts</button>
+      <button class="primary">Close</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
