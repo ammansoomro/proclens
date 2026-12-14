@@ -1,21 +1,52 @@
-<p align="center"><img src="icons/icon-128.png" width="96" alt="ProcLens logo"></p>
+<p align="center"><img src="store/promo-marquee-1400x560.png" alt="ProcLens: see the whole stored procedure behind every PR change" width="100%"></p>
 
-# ProcLens for GitHub
+<h1 align="center">ProcLens for GitHub</h1>
 
-**Full-context code review for SQL pull requests.** Version 1.1.0 · with ♥ by Amman Soomro
+<p align="center">
+  <b>Full-context code review for SQL pull requests.</b><br>
+  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-2f81f7">
+  <img alt="Chrome MV3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-6e40c9">
+  <img alt="no token" src="https://img.shields.io/badge/token-not%20needed-1f883d">
+  <img alt="privacy" src="https://img.shields.io/badge/tracking-none-1f883d">
+</p>
+
+<p align="center">with ♥ by Amman Soomro</p>
 
 ProcLens is a Chrome extension for reviewing database script PRs on GitHub. You don't have to click "expand" over and over:
 it opens the **whole file**, highlights the PR's changes, and groups them by stored procedure, function, view, trigger and table.
 
 **No token.** It uses the GitHub login you already have in Chrome (the same cookies that let you see the PR).
-Nothing expires every 7 days, and nothing is stored or sent anywhere except github.com.
+Nothing expires every 7 days, and nothing is stored or sent anywhere except github.com. See the [privacy policy](PRIVACY.md).
 
-## Install (one time, about 1 minute)
+## Screenshots
 
-1. Open `chrome://extensions`.
-2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and pick this folder (the one containing `manifest.json`).
-4. Optional: pin the extension icon.
+| Every changed procedure in full | Old and new side by side |
+|---|---|
+| ![Changed objects view](store/screenshot-1-changed-objects.png) | ![Split view](store/screenshot-2-split-view.png) |
+| **Light theme follows your system** | **Toolbar info card and About** |
+| ![Light theme](store/screenshot-3-light-theme.png) | ![About card](store/screenshot-4-about.png) |
+
+## Features
+
+- **Whole objects, not fragments**: each changed procedure, function, view, trigger or table from `CREATE` to `GO`, badged NEW / MODIFIED / DROPPED.
+- **Unified or split view** with word-level highlights inside changed lines.
+- **Review checklist**: tick objects as reviewed; ticks reset automatically if that object changes in a later push.
+- **Find in file**: select any name to highlight every occurrence, `F3` to step through them.
+- **Jump palette** (`Ctrl+K`), minimap, and keyboard shortcuts for everything.
+- **UTF-16 scripts** saved by SSMS, which GitHub shows as "binary", are decoded and diffed.
+- **Private by design**: no account, no token, no analytics, no remote code.
+
+## Install
+
+**Chrome Web Store:** coming soon.
+
+**From source** (one time, about 1 minute):
+
+1. Download this repository (Code → Download ZIP) and unzip it, or clone it.
+2. Open `chrome://extensions`.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and pick the folder that contains `manifest.json`.
+5. Optional: pin the ProcLens icon.
 
 ## Use
 
@@ -82,7 +113,8 @@ Add your host to `host_permissions` and `content_scripts.matches` in `manifest.j
 ## Development
 
 ```
-npm test        # node --test: diff parsing, row merge, Myers diff, SQL object detection, folding
+npm test          # node --test: diff parsing, row merge, Myers diff, SQL object detection, folding
+npm run package   # builds dist/proclens-<version>.zip for the Chrome Web Store
 ```
 
 Layout: `src/` holds the pure logic (tested). `viewer.*` is the UI, `content.js` adds the buttons and fetch relay, `popup.*` is the toolbar info card, `background.js` opens or refocuses the viewer tab.
@@ -95,4 +127,8 @@ Layout: `src/` holds the pure logic (tested). `viewer.*` is the UI, `content.js`
 
 ---
 
-<p align="center">ProcLens © 2026 Amman Soomro · with ♥ by Amman Soomro</p>
+## License
+
+© 2026 Amman Soomro. All rights reserved. See [LICENSE](LICENSE).
+
+<p align="center"><img src="icons/icon-48.png" width="32" alt=""><br>ProcLens · with ♥ by Amman Soomro</p>
